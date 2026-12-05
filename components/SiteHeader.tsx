@@ -2,86 +2,105 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import ThemeToggle from "@/components/ThemeToggle";
+import Logo from "@/components/Logo";
 
 const links = [
-  { href: "/paket", label: "Paket" },
-  { href: "/#kalkulator", label: "Kalkulator Tabungan" },
-  { href: "/#testimoni", label: "Testimoni" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#paket", label: "Cari Paket" },
+  { href: "/#tools", label: "Tools Bisnis" },
+  { href: "/#untuk-travel", label: "Untuk Travel" },
+  { href: "/#layanan", label: "Layanan" },
 ];
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2"
-          onClick={() => setOpen(false)}
-        >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-lg font-bold text-primary-foreground">
-            و
-          </div>
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            Wasilah
-          </span>
+    <header className="sticky top-0 z-30 border-b border-border bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+        <Link href="/" onClick={close} aria-label="Majma, ke beranda">
+          <Logo />
         </Link>
 
-        <nav className="hidden gap-8 text-sm font-medium text-muted-foreground md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-foreground">
+            <Link key={l.href} href={l.href} className="transition hover:text-ink">
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+        <div className="hidden items-center gap-2 lg:flex">
           <Link
-            href="/paket"
-            className="hidden rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-95 sm:inline-block"
+            href="/masuk"
+            className="rounded-lg px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-muted"
           >
-            Cari Paket
+            Masuk
           </Link>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
-            aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
-          >
-            <span className="text-xl leading-none">{open ? "✕" : "☰"}</span>
-          </button>
+          <Link href="/#untuk-travel" className="btn-primary">
+            Daftarkan Travel
+          </Link>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open}
+          aria-controls="menu-hp"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-ink lg:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            {open ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+        </button>
       </div>
 
       {open && (
-        <nav className="border-t border-border bg-background px-4 py-3 md:hidden">
+        <nav
+          id="menu-hp"
+          className="border-t border-border bg-white px-4 pb-4 pt-2 lg:hidden"
+        >
           <ul className="flex flex-col">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-2 py-3 text-sm font-medium text-foreground hover:bg-secondary"
+                  onClick={close}
+                  className="block rounded-lg px-2 py-3 text-[15px] font-medium text-ink hover:bg-muted"
                 >
                   {l.label}
                 </Link>
               </li>
             ))}
-            <li className="mt-2">
-              <Link
-                href="/paket"
-                onClick={() => setOpen(false)}
-                className="block rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
-              >
-                Cari Paket
-              </Link>
-            </li>
           </ul>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link
+              href="/masuk"
+              onClick={close}
+              className="rounded-lg border border-border px-4 py-3 text-center text-sm font-semibold text-ink"
+            >
+              Masuk
+            </Link>
+            <Link
+              href="/#untuk-travel"
+              onClick={close}
+              className="btn-primary py-3"
+            >
+              Daftarkan Travel
+            </Link>
+          </div>
         </nav>
       )}
     </header>

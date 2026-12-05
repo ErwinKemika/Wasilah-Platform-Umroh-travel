@@ -1,11 +1,11 @@
 export const faq: { q: string; a: string }[] = [
   {
-    q: "Apakah travel di Wasilah resmi dan berizin?",
-    a: "Ya. Setiap travel mitra wajib melampirkan nomor izin PPIU (umroh) atau PIHK (haji khusus) dari Kementerian Agama, dan kami verifikasi keabsahannya sebelum paket tayang.",
+    q: "Apakah travel di Majma resmi dan berizin?",
+    a: "Ya. Setiap travel wajib melampirkan nomor izin PPIU (umroh) atau PIHK (haji khusus) dari Kementerian Agama, dan kami verifikasi keabsahannya sebelum paket tayang.",
   },
   {
     q: "Bagaimana skema pembayarannya?",
-    a: "Anda membayar uang muka (DP) untuk mengunci kursi, lalu pelunasan bertahap sesuai jadwal yang tertera di paket. Dana ditahan Wasilah dan diteruskan ke travel secara bertahap mengikuti progres layanan.",
+    a: "Anda membayar uang muka (DP) untuk mengunci kursi, lalu pelunasan bertahap sesuai jadwal yang tertera di paket. Dana ditahan di rekening bersama Majma dan diteruskan ke travel secara bertahap mengikuti progres layanan.",
   },
   {
     q: "Apa yang terjadi jika keberangkatan dibatalkan?",
@@ -21,6 +21,10 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Bagaimana jika saya masih ragu memilih paket?",
-    a: "Gunakan tombol Konsultasi WhatsApp di setiap paket untuk bertanya langsung, atau pakai fitur bandingkan paket dan Kalkulator Tabungan Umroh untuk menyesuaikan dengan anggaran Anda.",
+    a: "Gunakan tombol Konsultasi WhatsApp untuk bertanya langsung, atau pakai Kalkulator Tabungan Umroh untuk melihat paket yang sesuai anggaran Anda.",
+  },
+  {
+    q: "Saya owner travel. Bagaimana cara bergabung di Majma?",
+    a: "Travel bergabung lewat kurasi. Ajukan undangan bergabung, lalu tim kami memeriksa izin PPIU/PIHK dan rekam jejak travel Anda sebelum paket boleh tayang.",
   },
 ];

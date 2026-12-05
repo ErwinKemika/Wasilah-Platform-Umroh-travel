@@ -5,7 +5,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import PackageBrowser from "@/components/PackageBrowser";
 
 export const metadata = {
-  title: "Daftar Paket Umroh & Haji — Wasilah",
+  title: "Daftar Paket Umroh & Haji — Majma",
 };
 
 export default function PaketPage() {
@@ -18,7 +18,7 @@ export default function PaketPage() {
         </h1>
         <p className="mt-2 text-muted-foreground">
           Bandingkan harga, jadwal, hotel, dan fasilitas dari travel resmi mitra
-          Wasilah.
+          Majma.
         </p>
         <Suspense fallback={<p className="mt-8 text-muted-foreground">Memuat paket…</p>}>
           <PackageBrowser />

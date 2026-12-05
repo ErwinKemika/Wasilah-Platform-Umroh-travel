@@ -26,19 +26,20 @@ export default function SavingsCalculator() {
     .slice(0, 3);
 
   return (
-    <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:grid-cols-2 md:p-10">
+    <div className="grid gap-8 rounded-2xl border border-border bg-white p-5 sm:p-8 md:grid-cols-2 md:p-10">
       <div>
-        <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+        <p className="text-sm font-semibold text-primary">Rencanakan dari sekarang</p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Kalkulator Tabungan Umroh
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Tentukan target biaya dan waktu, kami hitung berapa yang perlu Anda
-          sisihkan tiap bulan.
+          Tentukan target biaya dan waktu. Majma hitung berapa yang perlu Anda
+          sisihkan tiap bulan, lengkap dengan paket yang masuk anggaran.
         </p>
 
         <div className="mt-6 space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">
               Target biaya paket
             </span>
             <input
@@ -50,13 +51,13 @@ export default function SavingsCalculator() {
               onChange={(e) => setTarget(e.target.value)}
               className="w-full accent-primary"
             />
-            <span className="mt-1 block text-lg font-bold text-foreground">
+            <span className="mt-1 block text-lg font-bold text-primary">
               {formatIDR(Number(target))}
             </span>
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">
               Tabungan saat ini
             </span>
             <input
@@ -68,7 +69,7 @@ export default function SavingsCalculator() {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">
               Rencana menabung: {months} bulan
             </span>
             <input
@@ -83,10 +84,10 @@ export default function SavingsCalculator() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-ink to-ink-2 p-6 text-white">
+      <div className="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white">
         <div>
           <p className="text-sm text-white/70">Perlu ditabung per bulan</p>
-          <p className="mt-1 text-4xl font-bold text-primary">
+          <p className="mt-1 text-3xl font-extrabold text-bright sm:text-4xl">
             {formatIDR(result.perMonth)}
           </p>
           <p className="mt-2 text-sm text-white/70">
@@ -109,7 +110,7 @@ export default function SavingsCalculator() {
               <li key={p.id}>
                 <Link
                   href={`/paket/${p.slug}`}
-                  className="flex justify-between gap-3 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/20"
+                  className="flex justify-between gap-3 rounded-lg bg-white/10 px-3 py-2.5 text-sm transition hover:bg-white/20"
                 >
                   <span className="truncate">{p.title}</span>
                   <span className="shrink-0 font-semibold">

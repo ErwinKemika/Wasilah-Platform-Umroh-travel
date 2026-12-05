@@ -28,12 +28,12 @@ export type Booking = {
 // terduplikasi per-route. Tempelkan ke globalThis agar satu instance
 // dipakai bersama seluruh route selama proses server hidup.
 const globalForBookings = globalThis as unknown as {
-  __wasilahBookings?: Map<string, Booking>;
+  __majmaBookings?: Map<string, Booking>;
 };
 
 const store =
-  globalForBookings.__wasilahBookings ??
-  (globalForBookings.__wasilahBookings = new Map<string, Booking>());
+  globalForBookings.__majmaBookings ??
+  (globalForBookings.__majmaBookings = new Map<string, Booking>());
 
 function generateCode(): string {
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();

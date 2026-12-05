@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// Token warna Majma. Nama semantik lama (foreground, card, accent, dst.)
+// dipertahankan sebagai alias supaya halaman lain tetap konsisten.
 const config: Config = {
-  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,43 +10,45 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        card: { DEFAULT: "var(--card)", foreground: "var(--card-foreground)" },
-        popover: { DEFAULT: "var(--card)", foreground: "var(--card-foreground)" },
+        // Palet utama
         primary: {
-          DEFAULT: "var(--primary)",
-          foreground: "var(--primary-foreground)",
+          DEFAULT: "#0B7A4B", // tombol, link, harga
+          dark: "#075C38", // hover
+          foreground: "#FFFFFF",
         },
-        secondary: {
-          DEFAULT: "var(--secondary)",
-          foreground: "var(--secondary-foreground)",
-        },
-        muted: { DEFAULT: "var(--muted)", foreground: "var(--muted-foreground)" },
-        accent: {
-          DEFAULT: "var(--accent)",
-          foreground: "var(--accent-foreground)",
-        },
-        border: "var(--border)",
-        input: "var(--input)",
-        ring: "var(--ring)",
-        destructive: "var(--destructive)",
-        ink: { DEFAULT: "var(--ink)", 2: "var(--ink-2)" },
+        bright: "#00C26F", // aksen di latar gelap saja
+        ink: "#050D1A", // teks utama & section gelap
+        background: "#FFFFFF",
+        muted: { DEFAULT: "#F3F7F5", foreground: "#475569" },
+        tint: "#E8F7EF",
+        border: "#E2E8F0",
+        subtle: "#64748B", // teks sekunder lebih lembut
+
+        // Alias semantik
+        foreground: "#050D1A",
+        card: { DEFAULT: "#FFFFFF", foreground: "#050D1A" },
+        popover: { DEFAULT: "#FFFFFF", foreground: "#050D1A" },
+        secondary: { DEFAULT: "#F3F7F5", foreground: "#050D1A" },
+        accent: { DEFAULT: "#E8F7EF", foreground: "#075C38" },
+        input: "#E2E8F0",
+        ring: "#0B7A4B",
+        destructive: "#DC2626",
       },
       borderRadius: {
-        lg: "0.65rem",
-        xl: "0.9rem",
-        "2xl": "1.15rem",
-        "3xl": "1.4rem",
+        lg: "8px",
+        xl: "12px",
+        "2xl": "16px",
+        "3xl": "16px",
       },
       fontFamily: {
         sans: [
-          "var(--font-inter)",
-          "Inter",
+          "var(--font-jakarta)",
+          "Plus Jakarta Sans",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
+        wordmark: ["var(--font-inter)", "Inter", "ui-sans-serif", "sans-serif"],
       },
     },
   },

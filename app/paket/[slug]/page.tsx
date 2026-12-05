@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const pkg = getPackage(params.slug);
-  return { title: pkg ? `${pkg.title} — ${pkg.travelName} | Wasilah` : "Paket" };
+  return { title: pkg ? `${pkg.title} — ${pkg.travelName} | Majma` : "Paket" };
 }
 
 export default function PackageDetail({ params }: { params: { slug: string } }) {
@@ -60,7 +60,7 @@ export default function PackageDetail({ params }: { params: { slug: string } }) 
                 </span>
               )}
               {pkg.verified && (
-                <span className="rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="rounded-full bg-tint px-2.5 py-1 text-xs font-semibold text-primary-dark">
                   ✓ Travel Terverifikasi
                 </span>
               )}
@@ -93,8 +93,7 @@ export default function PackageDetail({ params }: { params: { slug: string } }) 
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-              <span className="absolute bottom-3 left-4 text-sm font-medium text-white drop-shadow">
+              <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                 {g.label}
               </span>
             </div>
@@ -161,26 +160,26 @@ export default function PackageDetail({ params }: { params: { slug: string } }) 
             <Section title="Termasuk & Tidak Termasuk">
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="mb-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                  <p className="mb-2 text-sm font-semibold text-primary-dark">
                     Sudah termasuk
                   </p>
                   <ul className="space-y-1.5">
                     {pkg.included.map((i) => (
                       <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                        <span className="text-emerald-600">✓</span>
+                        <span className="text-primary">✓</span>
                         {i}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="mb-2 text-sm font-semibold text-rose-600 dark:text-rose-400">
+                  <p className="mb-2 text-sm font-semibold text-rose-600">
                     Belum termasuk
                   </p>
                   <ul className="space-y-1.5">
                     {pkg.excluded.map((i) => (
                       <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                        <span className="text-rose-500 dark:text-rose-400">✕</span>
+                        <span className="text-rose-500">✕</span>
                         {i}
                       </li>
                     ))}
@@ -210,7 +209,7 @@ export default function PackageDetail({ params }: { params: { slug: string } }) 
                 </p>
                 <p className="mt-2">
                   Pelunasan paling lambat 40 hari sebelum keberangkatan. Dana
-                  ditahan Wasilah (rekening bersama) dan diteruskan bertahap ke
+                  ditahan Majma (rekening bersama) dan diteruskan bertahap ke
                   travel sesuai progres layanan.
                 </p>
                 <p className="mt-2">

@@ -326,7 +326,7 @@ export default function RegistrationForm({ pkg }: { pkg: UmrohPackage }) {
                 <span>{formatIDR(payNow)}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Dana ditahan Wasilah (rekening bersama) hingga layanan travel
+                Dana ditahan Majma (rekening bersama) hingga layanan travel
                 berjalan.
               </p>
             </div>
@@ -334,7 +334,7 @@ export default function RegistrationForm({ pkg }: { pkg: UmrohPackage }) {
         )}
 
         {error && (
-          <p className="mt-4 rounded-lg bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-300">
+          <p className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
             {error}
           </p>
         )}
@@ -352,7 +352,7 @@ export default function RegistrationForm({ pkg }: { pkg: UmrohPackage }) {
             <button
               type="button"
               onClick={next}
-              className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
+              className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-dark"
             >
               Lanjut
             </button>
@@ -361,7 +361,7 @@ export default function RegistrationForm({ pkg }: { pkg: UmrohPackage }) {
               type="button"
               onClick={submit}
               disabled={submitting}
-              className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95 disabled:opacity-60"
+              className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-dark disabled:opacity-60"
             >
               {submitting ? "Memproses…" : "Kirim Pendaftaran"}
             </button>

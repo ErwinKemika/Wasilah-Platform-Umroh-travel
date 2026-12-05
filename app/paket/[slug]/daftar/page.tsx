@@ -10,7 +10,7 @@ export function generateStaticParams() {
   return packages.map((p) => ({ slug: p.slug }));
 }
 
-export const metadata = { title: "Pendaftaran Jamaah — Wasilah" };
+export const metadata = { title: "Pendaftaran Jamaah — Majma" };
 
 export default function DaftarPage({ params }: { params: { slug: string } }) {
   const pkg = getPackage(params.slug);

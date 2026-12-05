@@ -1,55 +1,57 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
+
+const columns: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Untuk jamaah",
+    links: [
+      { href: "/#paket", label: "Cari Paket" },
+      { href: "/paket", label: "Semua Paket" },
+      { href: "/#kalkulator", label: "Kalkulator Tabungan" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Untuk bisnis",
+    links: [
+      { href: "/#tools", label: "Majma Tools" },
+      { href: "/#untuk-travel", label: "Untuk Travel" },
+      { href: "/#layanan", label: "Layanan Pendampingan" },
+      { href: "/#mitra", label: "Jadi Mitra Developer" },
+    ],
+  },
+];
 
 export default function SiteFooter() {
   return (
-    <footer id="kontak" className="bg-ink text-white/75">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-4">
+    <footer className="border-t border-border bg-muted">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-              و
-            </div>
-            <span className="font-bold text-white">Wasilah</span>
-          </div>
-          <p className="mt-3 max-w-sm text-sm text-white/70">
-            Platform booking umroh &amp; haji. Menghubungkan jamaah dengan travel
-            resmi berizin Kemenag di seluruh Indonesia.
+          <Logo />
+          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+            Majma · tempat bertemunya jamaah, travel, dan bisnis yang tumbuh
           </p>
         </div>
-        <div className="text-sm">
-          <p className="font-semibold text-white">Jelajahi</p>
-          <ul className="mt-3 space-y-2 text-white/70">
-            <li>
-              <Link href="/paket" className="hover:text-white">
-                Semua Paket
-              </Link>
-            </li>
-            <li>
-              <Link href="/#kalkulator" className="hover:text-white">
-                Kalkulator Tabungan
-              </Link>
-            </li>
-            <li>
-              <Link href="/#faq" className="hover:text-white">
-                FAQ
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div className="text-sm">
-          <p className="font-semibold text-white">Kontak</p>
-          <ul className="mt-3 space-y-2 text-white/70">
-            <li>cs@wasilah.id</li>
-            <li>+62 811 0000 000</li>
-            <li>Senin–Sabtu, 08.00–20.00 WIB</li>
-          </ul>
-        </div>
+        {columns.map((col) => (
+          <div key={col.title} className="text-sm">
+            <p className="font-semibold text-ink">{col.title}</p>
+            <ul className="mt-3 space-y-2.5 text-muted-foreground">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="transition hover:text-primary">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-xs text-white/50">
-          © {new Date().getFullYear()} Wasilah. Prototipe — seluruh data paket,
-          harga, dan travel di halaman ini masih contoh. Foto: Wikimedia Commons.
-        </p>
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-subtle sm:flex-row sm:justify-between sm:px-6">
+          <p>© 2026 Majma · Prototipe, seluruh data masih contoh</p>
+          <p>Foto: Wikimedia Commons</p>
+        </div>
       </div>
     </footer>
   );

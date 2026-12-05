@@ -102,7 +102,7 @@ export default function BookingBox({ pkg }: { pkg: UmrohPackage }) {
         onClick={() =>
           router.push(`/paket/${pkg.slug}/daftar?room=${room}&pax=${pax}`)
         }
-        className="mt-4 w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
+        className="mt-4 w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-dark"
       >
         Lanjut Daftar
       </button>

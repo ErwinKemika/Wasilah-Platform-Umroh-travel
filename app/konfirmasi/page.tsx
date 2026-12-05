@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ConfirmationView from "@/components/ConfirmationView";
 
-export const metadata = { title: "Pendaftaran Diterima — Wasilah" };
+export const metadata = { title: "Pendaftaran Diterima — Majma" };
 
 export default function KonfirmasiPage() {
   return (
