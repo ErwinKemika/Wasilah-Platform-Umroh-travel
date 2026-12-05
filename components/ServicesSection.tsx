@@ -22,14 +22,14 @@ export default function ServicesSection() {
   return (
     <section id="layanan" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <p className="text-sm font-semibold text-primary">Layanan pendampingan</p>
-      <h2 className="mt-2 max-w-2xl text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+      <h2 className="mt-2 max-w-2xl text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
         Tidak perlu jago teknologi. Kami dampingi sampai tools benar-benar terpakai.
       </h2>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {services.map((s) => (
           <div key={s.title} className="rounded-2xl border border-border bg-muted p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-card text-primary">
               <svg
                 viewBox="0 0 24 24"
                 className="h-5 w-5"
@@ -43,7 +43,7 @@ export default function ServicesSection() {
                 <path d={s.icon} />
               </svg>
             </div>
-            <h3 className="mt-4 font-bold text-ink">{s.title}</h3>
+            <h3 className="mt-4 font-bold text-foreground">{s.title}</h3>
             <p className="mt-1.5 text-sm text-muted-foreground">{s.desc}</p>
           </div>
         ))}
@@ -51,7 +51,7 @@ export default function ServicesSection() {
 
       <div
         id="mitra"
-        className="mt-10 flex flex-col items-start gap-5 rounded-2xl bg-primary p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between"
+        className="mt-10 flex flex-col items-start gap-5 rounded-2xl bg-brand p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between"
       >
         <div>
           <h3 className="text-xl font-bold sm:text-2xl">
@@ -65,7 +65,7 @@ export default function ServicesSection() {
           href={waLink("Assalamualaikum, saya developer dan ingin mendaftar jadi mitra di Majma Tools.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded-lg bg-white px-5 py-3 text-sm font-bold text-primary-dark transition hover:bg-tint"
+          className="shrink-0 rounded-lg bg-white px-5 py-3 text-sm font-bold text-brand-deep transition hover:bg-white/90"
         >
           Daftar Jadi Mitra
         </a>

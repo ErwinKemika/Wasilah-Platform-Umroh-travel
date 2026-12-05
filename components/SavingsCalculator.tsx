@@ -26,10 +26,10 @@ export default function SavingsCalculator() {
     .slice(0, 3);
 
   return (
-    <div className="grid gap-8 rounded-2xl border border-border bg-white p-5 sm:p-8 md:grid-cols-2 md:p-10">
+    <div className="grid gap-8 rounded-2xl border border-border bg-card p-5 sm:p-8 md:grid-cols-2 md:p-10">
       <div>
         <p className="text-sm font-semibold text-primary">Rencanakan dari sekarang</p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Kalkulator Tabungan Umroh
         </h2>
         <p className="mt-2 text-muted-foreground">
@@ -84,7 +84,7 @@ export default function SavingsCalculator() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white">
+      <div className="flex flex-col justify-between rounded-2xl bg-night p-6 text-white">
         <div>
           <p className="text-sm text-white/70">Perlu ditabung per bulan</p>
           <p className="mt-1 text-3xl font-extrabold text-bright sm:text-4xl">

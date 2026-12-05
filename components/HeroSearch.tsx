@@ -32,7 +32,7 @@ export default function HeroSearch({
         e.preventDefault();
         onSubmit();
       }}
-      className="mt-10 grid gap-3 rounded-2xl bg-white p-4 text-ink shadow-xl shadow-black/20 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
+      className="mt-10 grid gap-3 rounded-2xl bg-card p-4 text-foreground shadow-xl shadow-black/20 dark:ring-1 dark:ring-white/10 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
     >
       <Select
         label="Jenis"
@@ -92,7 +92,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full rounded-lg border border-border bg-white px-3 text-base font-medium text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
+        className="h-12 w-full rounded-lg border border-border bg-background px-3 text-base font-medium text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

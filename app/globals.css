@@ -2,8 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light mode (opsional, lewat tombol tema) */
 :root {
+  --background: 255 255 255; /* #FFFFFF */
+  --foreground: 5 13 26; /* #050D1A */
+  --card: 255 255 255;
+  --muted: 243 247 245; /* #F3F7F5 */
+  --muted-foreground: 71 85 105; /* #475569 */
+  --subtle: 100 116 139; /* #64748B */
+  --border: 226 232 240; /* #E2E8F0 */
+  --tint: 232 247 239; /* #E8F7EF */
+  --accent-foreground: 7 92 56; /* #075C38 */
+  --primary: 11 122 75; /* #0B7A4B */
+  --primary-hover: 7 92 56; /* #075C38 */
+  --primary-foreground: 255 255 255;
+  --night: 5 13 26; /* #050D1A */
   color-scheme: light;
+}
+
+/* Dark mode (default), mengikuti kartu brand Majma */
+:root.dark {
+  --background: 5 13 26; /* #050D1A */
+  --foreground: 255 255 255; /* #FFFFFF */
+  --card: 15 23 38; /* #0F1726 */
+  --muted: 10 19 34; /* #0A1322 */
+  --muted-foreground: 148 163 184; /* #94A3B8 */
+  --subtle: 124 138 160; /* #7C8AA0 */
+  --border: 28 39 56; /* #1C2738 */
+  --tint: 11 42 33; /* #0B2A21 */
+  --accent-foreground: 0 194 111; /* #00C26F */
+  --primary: 0 194 111; /* #00C26F */
+  --primary-hover: 0 168 98; /* #00A862 */
+  --primary-foreground: 5 13 26; /* #050D1A */
+  --night: 10 19 34; /* #0A1322 */
+  color-scheme: dark;
 }
 
 html {
@@ -12,8 +44,8 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #050d1a;
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
   font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif,
     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -27,6 +59,6 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark;
+    @apply inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-dark;
   }
 }

@@ -40,7 +40,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-3 md:gap-8">
             {trustPoints.map((t) => (
               <div key={t.title} className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-card text-primary">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-5 w-5"
@@ -55,7 +55,7 @@ export default function Home() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-bold text-ink">{t.title}</h3>
+                  <h3 className="font-bold text-foreground">{t.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{t.desc}</p>
                 </div>
               </div>
@@ -66,7 +66,7 @@ export default function Home() {
         {/* 5. Majma Tools */}
         <section id="tools" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <p className="text-sm font-semibold text-primary">Majma Tools</p>
-          <h2 className="mt-2 max-w-2xl text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h2 className="mt-2 max-w-2xl text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Punya usaha? Majma juga menyediakan tools & jasa digital.
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">

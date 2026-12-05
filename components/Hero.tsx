@@ -28,7 +28,7 @@ export default function Hero({
 }) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden bg-ink text-white">
+      <section className="relative overflow-hidden bg-night text-white">
         {/* ornamen logo besar, hanya dekorasi */}
         <LogoIcon className="pointer-events-none absolute -right-16 top-6 hidden h-[26rem] w-[26rem] opacity-[0.07] lg:block" />
 

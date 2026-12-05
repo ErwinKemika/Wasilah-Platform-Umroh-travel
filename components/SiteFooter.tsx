@@ -34,7 +34,7 @@ export default function SiteFooter() {
         </div>
         {columns.map((col) => (
           <div key={col.title} className="text-sm">
-            <p className="font-semibold text-ink">{col.title}</p>
+            <p className="font-semibold text-foreground">{col.title}</p>
             <ul className="mt-3 space-y-2.5 text-muted-foreground">
               {col.links.map((l) => (
                 <li key={l.label}>

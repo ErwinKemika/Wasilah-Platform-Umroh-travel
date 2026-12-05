@@ -41,7 +41,7 @@ export default function Logo({
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <LogoIcon className={iconClassName} />
       <span
-        className={`font-wordmark font-extrabold leading-none tracking-[-0.03em] text-ink ${wordmarkClassName}`}
+        className={`font-wordmark font-extrabold leading-none tracking-[-0.03em] text-foreground ${wordmarkClassName}`}
       >
         Majma
       </span>

@@ -334,7 +334,7 @@ export default function RegistrationForm({ pkg }: { pkg: UmrohPackage }) {
         )}
 
         {error && (
-          <p className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
             {error}
           </p>
         )}

@@ -5,7 +5,7 @@ import { packageImage } from "@/lib/images";
 
 export function VerifiedBadge({ label = "Terverifikasi" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-tint px-2 py-0.5 text-[11px] font-semibold text-primary-dark">
+    <span className="inline-flex items-center gap-1 rounded-full bg-tint px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">
       <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
         <path
           fillRule="evenodd"
@@ -25,7 +25,7 @@ export default function PackageCard({ pkg }: { pkg: UmrohPackage }) {
   return (
     <Link
       href={`/paket/${pkg.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-ink/5"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-ink/5"
     >
       <div className="relative h-40 overflow-hidden bg-muted">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,7 +39,7 @@ export default function PackageCard({ pkg }: { pkg: UmrohPackage }) {
           {pkg.category} · {pkg.durationDays} hari
         </span>
         {pkg.featured && (
-          <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
             Terpopuler
           </span>
         )}
@@ -51,32 +51,32 @@ export default function PackageCard({ pkg }: { pkg: UmrohPackage }) {
           {pkg.verified && <VerifiedBadge />}
         </div>
 
-        <h3 className="mt-1.5 text-lg font-bold leading-snug text-ink">{pkg.title}</h3>
+        <h3 className="mt-1.5 text-lg font-bold leading-snug text-foreground">{pkg.title}</h3>
 
         <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
           <span className="text-amber-500" aria-hidden="true">
             ★
           </span>
-          <span className="font-semibold text-ink">{pkg.rating.toFixed(1)}</span>
+          <span className="font-semibold text-foreground">{pkg.rating.toFixed(1)}</span>
           <span>({pkg.reviewCount} ulasan)</span>
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-muted p-3 text-sm">
           <div>
             <dt className="text-xs text-subtle">Berangkat</dt>
-            <dd className="font-semibold text-ink">{formatDate(pkg.departureDate)}</dd>
+            <dd className="font-semibold text-foreground">{formatDate(pkg.departureDate)}</dd>
           </div>
           <div>
             <dt className="text-xs text-subtle">Dari kota</dt>
-            <dd className="font-semibold text-ink">{city}</dd>
+            <dd className="font-semibold text-foreground">{city}</dd>
           </div>
           <div>
             <dt className="text-xs text-subtle">Maskapai</dt>
-            <dd className="font-semibold text-ink">{pkg.airline}</dd>
+            <dd className="font-semibold text-foreground">{pkg.airline}</dd>
           </div>
           <div>
             <dt className="text-xs text-subtle">Hotel</dt>
-            <dd className="font-semibold text-ink">
+            <dd className="font-semibold text-foreground">
               ★{pkg.hotelMakkahStars} Makkah · ★{pkg.hotelMadinahStars} Madinah
             </dd>
           </div>
@@ -89,12 +89,12 @@ export default function PackageCard({ pkg }: { pkg: UmrohPackage }) {
             <p className="mt-0.5 text-xs text-muted-foreground">
               DP {compactIDR(pkg.dpIDR)}
               <span className="mx-1.5 text-border">|</span>
-              <span className={almostFull ? "font-semibold text-rose-600" : ""}>
+              <span className={almostFull ? "font-semibold text-rose-600 dark:text-rose-400" : ""}>
                 Sisa {pkg.seatsLeft} kursi
               </span>
             </p>
           </div>
-          <span className="shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition group-hover:bg-primary-dark">
+          <span className="shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition group-hover:bg-primary-dark">
             Lihat Detail
           </span>
         </div>

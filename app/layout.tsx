@@ -6,8 +6,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: "#050D1A",
 };
+
+// Dark mode default. Hanya pindah ke light kalau user pernah memilihnya
+// (disimpan di localStorage). Jalan sebelum paint supaya tidak berkedip.
+const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();`;
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -45,8 +49,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="id"
+      className={`dark ${jakarta.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+      </body>
     </html>
   );
 }

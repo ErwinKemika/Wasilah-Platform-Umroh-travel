@@ -19,7 +19,7 @@ const stats = ["Paket aktif", "Pertanyaan baru", "Booking"];
 
 export default function ForTravelSection() {
   return (
-    <section id="untuk-travel" className="bg-ink text-white">
+    <section id="untuk-travel" className="bg-night text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold text-bright">Untuk owner travel</p>
@@ -62,7 +62,7 @@ export default function ForTravelSection() {
         <div
           aria-label="Contoh tampilan dashboard travel"
           role="img"
-          className="rounded-2xl bg-white p-4 text-ink shadow-2xl shadow-black/40 sm:p-6"
+          className="rounded-2xl bg-card p-4 text-foreground shadow-2xl shadow-black/40 dark:ring-1 dark:ring-white/10 sm:p-6"
         >
           <div className="flex items-center justify-between border-b border-border pb-4">
             <div className="flex items-center gap-2">
@@ -80,18 +80,18 @@ export default function ForTravelSection() {
             {stats.map((label) => (
               <div key={label} className="rounded-xl bg-muted p-3 sm:p-4">
                 <p className="text-[11px] font-medium leading-tight text-subtle sm:text-xs">{label}</p>
-                <p className="mt-1.5 text-xl font-extrabold text-ink sm:text-2xl">[X]</p>
+                <p className="mt-1.5 text-xl font-extrabold text-foreground sm:text-2xl">[X]</p>
               </div>
             ))}
           </div>
 
           <div className="mt-4 rounded-xl border border-primary/20 bg-tint p-4 sm:p-5">
-            <p className="text-xs font-semibold text-primary-dark">Rekomendasi untuk Anda</p>
-            <p className="mt-1 text-base font-bold text-ink">Asisten WhatsApp 24 Jam</p>
+            <p className="text-xs font-semibold text-accent-foreground">Rekomendasi untuk Anda</p>
+            <p className="mt-1 text-base font-bold text-foreground">Asisten WhatsApp 24 Jam</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Balas pertanyaan calon jamaah otomatis, termasuk di luar jam kerja.
             </p>
-            <span className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white">
+            <span className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
               Aktifkan dengan pendampingan
             </span>
           </div>

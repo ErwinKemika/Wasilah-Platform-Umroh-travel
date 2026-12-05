@@ -39,8 +39,8 @@ export default function ToolsCatalog() {
               onClick={() => setCategory(c)}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 selected
-                  ? "border-primary bg-primary text-white"
-                  : "border-border bg-white text-muted-foreground hover:border-primary/50 hover:text-ink"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
               }`}
             >
               {c}
@@ -53,7 +53,7 @@ export default function ToolsCatalog() {
         {shown.map((t) => (
           <article
             key={t.id}
-            className="flex flex-col rounded-2xl border border-border bg-white p-5 transition hover:border-primary/40"
+            className="flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:border-primary/40"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-primary">
@@ -71,7 +71,7 @@ export default function ToolsCatalog() {
                 </svg>
               </div>
               {t.forTravel && (
-                <span className="rounded-full bg-tint px-2.5 py-1 text-[11px] font-semibold text-primary-dark">
+                <span className="rounded-full bg-tint px-2.5 py-1 text-[11px] font-semibold text-accent-foreground">
                   Cocok untuk travel umroh
                 </span>
               )}
@@ -80,13 +80,13 @@ export default function ToolsCatalog() {
             <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-primary">
               {t.category}
             </p>
-            <h3 className="mt-1 text-base font-bold text-ink">{t.name}</h3>
+            <h3 className="mt-1 text-base font-bold text-foreground">{t.name}</h3>
             <p className="mt-1.5 text-sm text-muted-foreground">{t.description}</p>
 
             <div className="mt-auto pt-5">
               <div className="flex items-end justify-between gap-3 border-t border-border pt-4">
                 <p className="text-xs text-subtle">oleh {t.partner}</p>
-                <p className="text-sm font-bold text-ink">
+                <p className="text-sm font-bold text-foreground">
                   Rp {t.price}
                   <span className="font-medium text-subtle">/bln</span>
                 </p>

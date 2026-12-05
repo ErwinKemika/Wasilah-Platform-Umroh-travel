@@ -55,11 +55,11 @@ export default function HomeMarketplace() {
       <section id="paket" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Paket umroh & haji
             </h2>
             <p className="mt-2 text-muted-foreground" aria-live="polite">
-              <span className="font-semibold text-ink">{results.length} paket ditemukan</span>
+              <span className="font-semibold text-foreground">{results.length} paket ditemukan</span>
               {summary.length > 0 && <> · {summary.join(" · ")}</>}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function HomeMarketplace() {
               <button
                 type="button"
                 onClick={() => setFilters(emptyFilters)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-ink"
+                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 Reset filter
               </button>
@@ -90,13 +90,13 @@ export default function HomeMarketplace() {
           </div>
         ) : (
           <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-muted px-6 py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-card text-primary">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5M8.5 11h5" />
               </svg>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-ink">
+            <h3 className="mt-4 text-lg font-bold text-foreground">
               Belum ada paket yang cocok
             </h3>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">

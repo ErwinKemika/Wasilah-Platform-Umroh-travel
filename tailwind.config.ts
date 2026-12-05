@@ -1,8 +1,12 @@
 import type { Config } from "tailwindcss";
 
-// Token warna Majma. Nama semantik lama (foreground, card, accent, dst.)
-// dipertahankan sebagai alias supaya halaman lain tetap konsisten.
+// Warna tematik diambil dari CSS variable (lihat app/globals.css) supaya bisa
+// berganti antara dark (default) dan light. Format "r g b" agar modifier
+// opacity seperti bg-primary/20 tetap jalan.
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,28 +14,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Palet utama
+        // Tematik (berubah sesuai mode)
+        background: v("background"),
+        foreground: v("foreground"),
+        card: { DEFAULT: v("card"), foreground: v("foreground") },
+        popover: { DEFAULT: v("card"), foreground: v("foreground") },
         primary: {
-          DEFAULT: "#0B7A4B", // tombol, link, harga
-          dark: "#075C38", // hover
-          foreground: "#FFFFFF",
+          DEFAULT: v("primary"), // tombol, link, harga
+          dark: v("primary-hover"), // hover tombol
+          foreground: v("primary-foreground"),
         },
-        bright: "#00C26F", // aksen di latar gelap saja
-        ink: "#050D1A", // teks utama & section gelap
-        background: "#FFFFFF",
-        muted: { DEFAULT: "#F3F7F5", foreground: "#475569" },
-        tint: "#E8F7EF",
-        border: "#E2E8F0",
-        subtle: "#64748B", // teks sekunder lebih lembut
+        muted: { DEFAULT: v("muted"), foreground: v("muted-foreground") },
+        secondary: { DEFAULT: v("muted"), foreground: v("foreground") },
+        tint: v("tint"),
+        accent: { DEFAULT: v("tint"), foreground: v("accent-foreground") },
+        subtle: v("subtle"),
+        border: v("border"),
+        input: v("border"),
+        ring: v("primary"),
+        night: v("night"), // section gelap (hero, untuk travel)
 
-        // Alias semantik
-        foreground: "#050D1A",
-        card: { DEFAULT: "#FFFFFF", foreground: "#050D1A" },
-        popover: { DEFAULT: "#FFFFFF", foreground: "#050D1A" },
-        secondary: { DEFAULT: "#F3F7F5", foreground: "#050D1A" },
-        accent: { DEFAULT: "#E8F7EF", foreground: "#075C38" },
-        input: "#E2E8F0",
-        ring: "#0B7A4B",
+        // Tetap (warna brand dari logo)
+        ink: "#050D1A",
+        bright: "#00C26F",
+        brand: { DEFAULT: "#0B7A4B", deep: "#06663F" },
         destructive: "#DC2626",
       },
       borderRadius: {
